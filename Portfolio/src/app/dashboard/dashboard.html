@@ -1,0 +1,102 @@
+<div class="flex h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white overflow-hidden">
+  
+  <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col flex-shrink-0 relative z-20 shadow-sm">
+    
+    <div class="h-20 flex items-center px-8 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
+          <i class="fa-solid fa-layer-group text-sm"></i>
+        </div>
+        <span class="font-extrabold text-xl text-slate-900 tracking-tight">AdminPanel</span>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-6 flex flex-col gap-2 px-4 scrollbar-hide">
+  <p class="px-4 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Content Pages</p>
+  
+  <a routerLink="/dashboard/home" 
+     routerLinkActive="bg-indigo-50 !text-indigo-600 active" 
+     class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100/50 hover:text-slate-900 rounded-xl font-semibold transition-all">
+    <i class="fa-solid fa-house w-5 text-center text-lg transition-colors text-slate-400 group-hover:text-slate-600 group-[.active]:text-indigo-600"></i>
+    Home Page
+  </a>
+
+  <a routerLink="/dashboard/services" 
+     routerLinkActive="bg-indigo-50 !text-indigo-600 active" 
+     class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100/50 hover:text-slate-900 rounded-xl font-semibold transition-all">
+    <i class="fa-solid fa-briefcase w-5 text-center text-lg transition-colors text-slate-400 group-hover:text-slate-600 group-[.active]:text-indigo-600"></i>
+    Services Page
+  </a>
+
+  <a routerLink="/dashboard/work" 
+     routerLinkActive="bg-indigo-50 !text-indigo-600 active" 
+     class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100/50 hover:text-slate-900 rounded-xl font-semibold transition-all">
+    <i class="fa-solid fa-folder-open w-5 text-center text-lg transition-colors text-slate-400 group-hover:text-slate-600 group-[.active]:text-indigo-600"></i>
+    Work Page
+  </a>
+
+  <a routerLink="/dashboard/about" 
+     routerLinkActive="bg-indigo-50 !text-indigo-600 active" 
+     class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100/50 hover:text-slate-900 rounded-xl font-semibold transition-all">
+    <i class="fa-solid fa-address-card w-5 text-center text-lg transition-colors text-slate-400 group-hover:text-slate-600 group-[.active]:text-indigo-600"></i>
+    About Page
+  </a>
+
+  <a routerLink="/dashboard/contact" 
+     routerLinkActive="bg-indigo-50 !text-indigo-600 active" 
+     class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100/50 hover:text-slate-900 rounded-xl font-semibold transition-all">
+    <i class="fa-solid fa-envelope w-5 text-center text-lg transition-colors text-slate-400 group-hover:text-slate-600 group-[.active]:text-indigo-600"></i>
+    Contact Page
+  </a>
+</nav>
+
+    <div class="p-4 border-t border-slate-100">
+      <a href="#" class="group flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-red-50 hover:text-red-600 rounded-xl font-medium transition-all">
+        <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center text-lg text-slate-400 group-hover:text-red-500 transition-colors"></i>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+    
+    <header class="md:hidden h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-shrink-0 z-20">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-indigo-600 rounded-md flex items-center justify-center text-white">
+          <i class="fa-solid fa-layer-group text-xs"></i>
+        </div>
+        <span class="font-bold text-lg text-slate-900 tracking-tight">Admin</span>
+      </div>
+      <button class="text-slate-500 hover:text-slate-900 focus:outline-none">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </header>
+
+    <header class="hidden md:flex h-20 bg-slate-50/80 backdrop-blur-md border-b border-slate-200/50 items-center justify-between px-12 flex-shrink-0 z-10">
+      <div class="text-sm font-medium text-slate-500 flex gap-5">
+        <span class="text-indigo-600">Dashboard</span>
+        <span class="cursor-pointer hover:text-indigo-600 duration-200" routerLink="/home">Home</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <button class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm">
+          <i class="fa-solid fa-bell"></i>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+          <img src="/images/me.webp" alt="Admin" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+          <div class="hidden lg:block text-sm">
+            <p class="font-bold text-slate-900 leading-none">Mostafa Sherif</p>
+            <p class="text-slate-500 text-xs mt-1">Administrator</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto bg-slate-50">
+      
+      <router-outlet></router-outlet>
+      
+    </main>
+
+  </div>
+</div>

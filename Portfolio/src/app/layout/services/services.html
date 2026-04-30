@@ -1,0 +1,46 @@
+<div
+  class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white"
+>
+  <header class="relative h-[50vh] mt-16 w-full flex items-center justify-center overflow-hidden">
+    <img
+      src="images/main.jpg"
+      class="absolute inset-0 w-full h-full object-cover"
+      alt="Services Banner"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-800/90 backdrop-blur-[2px]"
+    ></div>
+    <div class="relative z-10 text-center text-white px-4 pt-10">
+      <h1 class="font-extrabold text-5xl md:text-6xl tracking-tight mb-4 drop-shadow-lg">
+        {{servicesData?.banner?.header}}
+      </h1>
+      <p class="text-xl font-light text-slate-300">{{servicesData?.banner?.desc}}</p>
+    </div>
+  </header>
+
+  <main class="bg-slate-50 py-24 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for(service of servicesData?.services; track service){
+          <div
+            class="group relative p-8 bg-white rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-indigo-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden"
+          >
+            <div
+              class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"
+            ></div>
+            <div
+              [innerHTML]="service.icon"
+              class="mb-6 inline-flex p-4 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300"
+            >
+              <i class="fa-solid fa-laptop-code text-3xl"></i>
+            </div>
+            <h3 class="font-bold text-2xl text-slate-900 mb-4">{{service.title}}</h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              {{service.desc}}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+</div>

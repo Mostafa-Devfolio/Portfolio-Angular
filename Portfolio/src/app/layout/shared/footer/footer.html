@@ -1,0 +1,157 @@
+<footer class="bg-white border-t border-slate-200/50 pt-16 pb-8 mt-12">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      <div class="flex flex-col gap-4 lg:col-span-1">
+        <h2
+          class="font-extrabold logo2 text-2xl tracking-tighter cursor-pointer bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 w-max hover:scale-105 transition-transform duration-300"
+        >
+          {{footer?.title}}
+        </h2>
+        <p class="text-slate-600 text-sm leading-relaxed footdesc"></p>
+        <div class="flex gap-3 mt-2">
+          <a
+            target="_blank"
+            [href]="footer?.social?.linkedin"
+            class="w-10 h-10 linkedin rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all duration-300"
+          >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a
+            target="_blank"
+            [href]="footer?.social?.fiverr"
+            class="w-10 h-10 fiverr rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-green-500 hover:text-white hover:border-green-500 transition-all duration-300"
+          >
+            <i class="fa-solid fa-f"></i>
+          </a>
+          <a
+            target="_blank"
+            [href]="footer?.social?.website"
+            class="w-10 h-10 mywebsite rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-black hover:text-white hover:border-black transition-all duration-300"
+          >
+            <i class="fa-brands fa-medium"></i>
+          </a>
+          <a
+            target="_blank"
+            [href]="footer?.social?.github"
+            class="w-10 h-10 github rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all duration-300"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg text-slate-900 mb-6">Quick Links</h3>
+        <ul class="flex flex-col gap-3 text-slate-600 font-medium">
+          <li>
+            <a
+              href="index.html"
+              class="hover:text-indigo-600 transition-colors duration-300 flex items-center gap-2 group"
+            >
+              <i
+                class="fa-solid fa-angle-right text-xs text-indigo-400 group-hover:translate-x-1 transition-transform"
+              ></i>
+              Home
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pages/services.html"
+              class="hover:text-indigo-600 transition-colors duration-300 flex items-center gap-2 group"
+            >
+              <i
+                class="fa-solid fa-angle-right text-xs text-indigo-400 group-hover:translate-x-1 transition-transform"
+              ></i>
+              Services
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pages/about.html"
+              class="hover:text-indigo-600 transition-colors duration-300 flex items-center gap-2 group"
+            >
+              <i
+                class="fa-solid fa-angle-right text-xs text-indigo-400 group-hover:translate-x-1 transition-transform"
+              ></i>
+              About
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pages/contact.html"
+              class="hover:text-indigo-600 transition-colors duration-300 flex items-center gap-2 group"
+            >
+              <i
+                class="fa-solid fa-angle-right text-xs text-indigo-400 group-hover:translate-x-1 transition-transform"
+              ></i>
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg text-slate-900 mb-6">Services</h3>
+        <ul class="flex flex-col gap-3 text-slate-600 font-medium">
+          <li>
+            <a href="#" class="hover:text-indigo-600 transition-colors duration-300"
+              >Frontend Development</a
+            >
+          </li>
+          <li>
+            <a href="#" class="hover:text-emerald-600 transition-colors duration-300"
+              >Backend Systems</a
+            >
+          </li>
+          <li>
+            <a href="#" class="hover:text-sky-600 transition-colors duration-300"
+              >Database Design</a
+            >
+          </li>
+          <li>
+            <a href="#" class="hover:text-indigo-600 transition-colors duration-300"
+              >UI/UX Implementation</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg text-slate-900 mb-6">Get in Touch</h3>
+        <ul class="flex flex-col gap-4 text-slate-600 font-medium">
+          <li class="flex items-start gap-3">
+            <div
+              class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center shrink-0 text-indigo-600"
+            >
+              <i class="fa-solid fa-envelope text-sm"></i>
+            </div>
+            <a
+              href="mailto:support@devfolio.net"
+              class="hover:text-indigo-600 email transition-colors duration-300 mt-1 break-all"
+            >{{footer?.email}}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <div
+              class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center shrink-0 text-indigo-600"
+            >
+              <i class="fa-solid fa-location-dot text-sm"></i>
+            </div>
+            <span class="mt-1 location">{{footer?.location}}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-16 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4"
+    >
+      <p class="text-slate-500 text-sm text-center md:text-left font-medium rights">{{footer?.rights}}</p>
+      <div class="flex gap-6 text-sm text-slate-500 font-medium">
+        <a href="#" class="hover:text-indigo-600 transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="hover:text-indigo-600 transition-colors duration-300"
+          >Terms of Service</a
+        >
+      </div>
+    </div>
+  </div>
+</footer>

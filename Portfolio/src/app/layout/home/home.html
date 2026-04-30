@@ -1,0 +1,146 @@
+<div
+    class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white"
+  >
+    <header
+      class="relative h-screen w-full flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="images/main.jpg"
+        class="absolute inset-0 w-full h-full object-cover home-img"
+        alt="Main Banner"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-800/90 backdrop-blur-[2px]"
+      ></div>
+      <div class="relative z-10 text-center text-white px-4">
+        <h1
+          class="font-extrabold text-5xl md:text-7xl tracking-tight mb-4 drop-shadow-lg homeName"
+        >{{savedDataHome?.banner?.name}}</h1>
+        <div
+          class="flex justify-center text-xl md:text-2xl font-light text-slate-200 mb-8 h-8"
+        >
+          <span #typedElement></span>
+        </div>
+        <div class="flex justify-center items-center">
+          <button
+            class="arrow-parent group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 bg-indigo-600 rounded-full hover:bg-indigo-500 hover:shadow-lg hover:shadow-indigo-500/30 ring-1 ring-white/20 buttonName"
+          >
+          {{savedDataHome?.banner?.buttonName}}
+            <span
+              class="arrow hidden ml-2 transition-all duration-300 transform group-hover:translate-x-1"
+            >
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="bg-white py-24 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div class="flex justify-center">
+            <div
+              class="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl group transition-all duration-500 hover:-translate-y-2 ring-1 ring-slate-900/5"
+            >
+              <img
+                class="w-full h-auto object-cover"
+                src="/images/me.webp"
+                alt="Mostafa Sherif"
+              />
+              <div
+                class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/60 backdrop-blur-sm transition-all duration-500 flex justify-center items-center gap-6 opacity-0 group-hover:opacity-100"
+              >
+                <a
+                  target="_blank"
+                  href="https://www.linkedin.com/in/mostafa-sheriif/"
+                  class="transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-75"
+                >
+                  <div
+                    class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-indigo-500 transition-colors duration-300 text-white"
+                  >
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                  </div>
+                </a>
+                <a
+                  target="_blank"
+                  href="https://www.fiverr.com/mostafasheriif/"
+                  class="transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100"
+                >
+                  <div
+                    class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-green-500 transition-colors duration-300 text-white"
+                  >
+                    <i class="fa-solid fa-f text-xl"></i>
+                  </div>
+                </a>
+                <a
+                  target="_blank"
+                  href="https://www.devfolio.net"
+                  class="transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-150"
+                >
+                  <div
+                    class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-black transition-colors duration-300 text-white"
+                  >
+                    <i class="fa-brands fa-medium text-xl"></i>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2
+              class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8 tracking-tight"
+            >
+              About Me
+              <span
+                class="block w-20 h-1.5 bg-indigo-600 mt-4 rounded-full"
+              ></span>
+            </h2>
+            <p
+              class="text-slate-600 text-lg md:text-xl leading-relaxed space-y-6 about-desc" [innerHTML]="savedDataHome?.about?.desc"
+            ></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 py-24 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+          <h2
+            class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-12 tracking-tight text-center flex flex-col items-center"
+          >
+            Programming Languages
+            <span
+              class="block w-24 h-1.5 bg-indigo-600 mt-4 rounded-full"
+            ></span>
+          </h2>
+          <div class="grid md:grid-cols-3 gap-8 languages">
+            @for(lang of savedDataHome?.languages; track lang){
+                <div
+                  class="group relative p-8 bg-white rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-indigo-500/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden"
+                >
+                  <div
+                    class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"
+                  ></div>
+                  <div
+                    class="mb-6 inline-flex p-3 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300"
+                    [innerHTML]="lang.icon"
+                  >
+                  </div>
+                  <h3
+                    class="font-bold text-2xl text-slate-900 mb-6 language-title"
+                  >{{lang.title}}</h3>
+                  <ul class="space-y-3 text-slate-600 font-medium">
+                    @for(skill of lang?.skills; track skill){
+                        <li class="flex items-center">
+                          <i class="fa-solid fa-check text-indigo-500 mr-3 text-sm"></i
+                          >{{skill}}
+                        </li>
+                    }
+                  </ul>
+                </div>
+            }
+          </div>
+        </div>
+      </div>
+    </main>
+</div>

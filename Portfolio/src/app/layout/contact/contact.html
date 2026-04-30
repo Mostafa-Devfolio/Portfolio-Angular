@@ -1,0 +1,104 @@
+<div
+  class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white"
+>
+  <header class="relative h-[50vh] mt-16 w-full flex items-center justify-center overflow-hidden">
+    <img
+      src="images/main.jpg"
+      class="absolute inset-0 w-full h-full object-cover"
+      alt="Contact Banner"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-slate-800/90 backdrop-blur-[2px]"
+    ></div>
+    <div class="relative z-10 text-center text-white px-4 pt-10">
+      <h1 class="font-extrabold text-5xl md:text-6xl tracking-tight mb-4 drop-shadow-lg">
+        {{contactData?.banner?.header}}
+      </h1>
+      <p class="text-xl font-light text-slate-300">{{contactData?.banner?.content}}</p>
+    </div>
+  </header>
+
+  <main class="bg-slate-50 py-24 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-5 gap-16">
+      <div class="md:col-span-3 bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-200">
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-8 tracking-tight">Send a Message</h2>
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Your Name</label>
+              <input
+                type="text"
+                class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
+                placeholder="John Doe"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
+              <input
+                type="email"
+                class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
+                placeholder="john@example.com"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Subject</label>
+            <input
+              type="text"
+              class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all"
+              placeholder="How can I help you?"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+            <textarea
+              rows="5"
+              class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white transition-all resize-none"
+              placeholder="Write your message here..."
+            ></textarea>
+          </div>
+          <button
+            class="w-full group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white transition-all duration-300 bg-indigo-600 rounded-xl hover:bg-indigo-500 hover:shadow-lg hover:shadow-indigo-500/30"
+          >
+            Send Message
+            <i
+              class="fa-solid fa-paper-plane ml-2 transition-transform duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            ></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="md:col-span-2 space-y-8">
+        <div
+          class="p-8 bg-white rounded-3xl shadow-sm border border-slate-200 hover:-translate-y-1 transition-transform duration-300"
+        >
+          <div
+            class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6"
+          >
+            <i class="fa-solid fa-envelope text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-slate-900 mb-2">{{contactData?.details?.header}}</h3>
+          <p class="text-slate-600 mb-4">{{contactData?.details?.details}}</p>
+          <a
+            href="mailto:support@devfolio.net"
+            class="font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
+            >{{contactData?.details?.email}}</a
+          >
+        </div>
+
+        <div
+          class="p-8 bg-white rounded-3xl shadow-sm border border-slate-200 hover:-translate-y-1 transition-transform duration-300"
+        >
+          <div
+            class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6"
+          >
+            <i class="fa-solid fa-location-dot text-2xl"></i>
+          </div>
+          <h3 class="font-bold text-xl text-slate-900 mb-2">{{contactData?.locationMe?.header}}</h3>
+          <p class="text-slate-600 mb-4">{{contactData?.locationMe?.details}}</p>
+          <p class="font-semibold text-emerald-600">{{contactData?.locationMe?.location}}</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

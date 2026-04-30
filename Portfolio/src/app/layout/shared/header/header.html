@@ -1,0 +1,48 @@
+<nav
+  class="flex justify-between items-center px-8 py-4 fixed top-0 left-0 right-0 z-[5000] bg-white/80 backdrop-blur-md border-b border-slate-200/50 shadow-sm transition-all duration-300"
+>
+  <h2
+    class="font-extrabold logo1 text-2xl tracking-tighter cursor-pointer bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 hover:scale-105 transition-transform duration-300"
+  >
+    {{ savedData?.title }}
+  </h2>
+  <div>
+    <ul class="flex gap-2 md:gap-6 list-none items-center m-0">
+      <li
+        routerLink="home"
+        class="cursor-pointer active transition-all duration-300 hover:text-white hover:bg-slate-900 px-4 py-2 rounded-full font-medium text-sm md:text-base"
+      >
+        <a routerLinkActive="bg-slate-900 text-white rounded-full px-4 py-2">Home</a>
+      </li>
+      <li
+        routerLink="services"
+        class="cursor-pointer transition-all duration-300 hover:text-white hover:bg-slate-900 px-4 py-2 rounded-full font-medium text-sm md:text-base"
+      >
+        <a routerLinkActive="bg-slate-900 text-white rounded-full px-4 py-2">Services</a>
+      </li>
+      <li
+        routerLink="work"
+        class="cursor-pointer transition-all duration-300 hover:text-white hover:bg-slate-900 px-4 py-2 rounded-full font-medium text-sm md:text-base"
+      >
+        <a routerLinkActive="bg-slate-900 text-white rounded-full px-4 py-2">Work</a>
+      </li>
+      <li
+        routerLink="about"
+        class="cursor-pointer transition-all duration-300 hover:text-white hover:bg-slate-900 px-4 py-2 rounded-full font-medium text-sm md:text-base"
+      >
+        <a routerLinkActive="bg-slate-900 text-white rounded-full px-4 py-2">About</a>
+      </li>
+      <li
+        routerLink="contact"
+        class="cursor-pointer transition-all duration-300 hover:text-white hover:bg-slate-900 px-4 py-2 rounded-full font-medium text-sm md:text-base"
+      >
+        <a routerLinkActive="bg-slate-900 text-white rounded-full px-4 py-2">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div>
+    <i
+      class="fa-solid fa-circle-user text-3xl text-slate-700 hover:text-indigo-600 cursor-pointer transition-colors duration-300"
+    ></i>
+  </div>
+</nav>

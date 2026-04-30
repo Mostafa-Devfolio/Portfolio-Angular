@@ -1,0 +1,156 @@
+<div class="min-h-screen bg-slate-50 p-6 md:p-12 font-sans text-slate-800">
+  <div class="max-w-5xl mx-auto">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+      <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Edit Work Page</h1>
+        <p class="text-slate-500 mt-1 text-sm md:text-base">Manage your portfolio projects and case studies.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit) = "onSubmit()" [formGroup]="workForm" class="space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50/80 border-b border-slate-200 px-6 py-4">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-image text-indigo-500"></i> Page Banner
+          </h2>
+        </div>
+        
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2 md:col-span-2">
+            <label for="bannerHeader" class="block text-sm font-semibold text-slate-700">Banner Header</label>
+            <input 
+              id="bannerHeader" 
+              type="text" 
+              class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400" 
+              placeholder="e.g. My Recent Work"
+              formControlName="bannerHeader"
+            >
+          </div>
+          
+          <div class="space-y-2 md:col-span-2">
+            <label for="bannerContent" class="block text-sm font-semibold text-slate-700">Banner Content / Description</label>
+            <textarea 
+              id="bannerContent"
+              rows="3" 
+              class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400 resize-y" 
+              placeholder="e.g. A showcase of my latest development projects."
+              formControlName="bannerContent"
+            >A selection of my recent frontend and full-stack development work.</textarea>
+          </div>
+
+          <div class="space-y-2 md:col-span-2">
+            <label for="bannerImg" class="block text-sm font-semibold text-slate-700">Banner Background Image URL</label>
+            <input 
+              id="bannerImg" 
+              type="file" 
+              class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400" 
+              placeholder="/images/main.jpg"
+              formControlName="bannerImg"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50/80 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-folder-open text-emerald-500"></i> Projects Portfolio
+          </h2>
+          <button 
+            type="button" 
+            class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-lg transition-colors border border-indigo-100"
+          >
+            + Add Project
+          </button>
+        </div>
+        
+        <div class="p-6 space-y-6">
+          
+          <div class="p-5 border border-slate-200 rounded-xl bg-slate-50/50 relative group hover:border-indigo-200 transition-colors">
+            
+            <button 
+              type="button" 
+              class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-md text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+              title="Remove Project"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5 pr-8 md:pr-0">
+              <div class="space-y-2">
+                <label class="block text-sm font-semibold text-slate-700">Project Title</label>
+                <input 
+                  type="text" 
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder:text-slate-400 bg-white" 
+                  placeholder="e.g. E-Commerce Platform"
+                  formControlName="projectTitle"
+                >
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-sm font-semibold text-slate-700">Project URL (Live Link or GitHub)</label>
+                <input 
+                  type="text" 
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder:text-slate-400 bg-white" 
+                  placeholder="https://..."
+                  formControlName="projectUrl"
+                >
+              </div>
+
+              <div class="space-y-2 md:col-span-2">
+                <label class="flex justify-between items-center text-sm font-semibold text-slate-700">
+                  Technologies Used
+                  <span class="text-xs text-slate-500 font-normal bg-slate-100 px-2 py-1 rounded hidden lg:block">Comma separated</span>
+                </label>
+                <input 
+                  type="text" 
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder:text-slate-400 bg-white" 
+                  placeholder="React, Next.js, TypeScript"
+                  formControlName="projectSkills"
+                >
+              </div>
+
+              <div class="space-y-2 md:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700">Project Cover Image</label>
+                <div class="flex items-center gap-4">
+                  <input 
+                    type="file"
+                    formControlName="projectImg"
+                    class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition-colors border border-slate-300 rounded-lg bg-white"
+                  >
+                  <span class="text-slate-400 text-sm italic w-16 text-center">OR</span>
+                  <input 
+                    type="text" 
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder:text-slate-400 bg-white" 
+                    placeholder="Image URL"
+                  >
+                </div>
+              </div>
+
+              <div class="space-y-2 md:col-span-2">
+                <label class="block text-sm font-semibold text-slate-700">Project Description</label>
+                <textarea 
+                  rows="3" 
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400 resize-y bg-white" 
+                  placeholder="Describe the project details, your role, and the outcome..."
+                  formControlName="projectContent"
+                >A full-stack online shopping application featuring user authentication, payment integration, and a dynamic multi-vendor cart system.</textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button 
+        type="submit"
+        class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2 whitespace-nowrap"
+      >
+        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+      </button>
+
+    </form>
+  </div>
+</div>
